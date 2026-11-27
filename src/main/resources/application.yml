@@ -16,6 +16,11 @@ spring:
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true

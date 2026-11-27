@@ -4,6 +4,9 @@ import { computed, ref, onMounted } from 'vue'
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/$/, '')
 const api = (path) => `${API_BASE_URL}${path}`
+const assetUrl = (path) => path?.startsWith('/images/')
+  ? `${import.meta.env.BASE_URL}${path.slice(1)}`
+  : path
 
 const username = ref('')
 const password = ref('')
@@ -78,15 +81,15 @@ const roomTypeImages = {
 const galleryImages = computed(() => {
   if (!selectedHomestay.value) return []
   return [
-    '/images/yunhai-gallery-1.jpg',
-    '/images/yunhai-gallery-2.jpg',
-    '/images/homestay-gallery-2b2b.jpg'
+    assetUrl('/images/yunhai-gallery-1.jpg'),
+    assetUrl('/images/yunhai-gallery-2.jpg'),
+    assetUrl('/images/homestay-gallery-2b2b.jpg')
   ]
 })
 
 const favoriteHomestays = computed(() => homestays.value.filter(item => favoriteIds.value.includes(item.id)))
 const isFavorite = (homestayId) => favoriteIds.value.includes(homestayId)
-const roomTypeImage = (roomType) => roomType.coverImage || roomTypeImages[roomType.name] || roomTypeImages['大床房']
+const roomTypeImage = (roomType) => assetUrl(roomType.coverImage) || roomTypeImages[roomType.name] || roomTypeImages['大床房']
 
 const bookingNights = computed(() => {
   if (!booking.value.checkInDate || !booking.value.checkOutDate) return 0
@@ -1432,7 +1435,7 @@ onMounted(() => {
         </div>
         <div v-else class="homestay-list">
           <div v-for="item in favoriteHomestays" :key="item.id" class="homestay-card" @click="viewHomestay(item)">
-            <div class="cover"><img :src="item.coverImage" :alt="item.name"></div>
+            <div class="cover"><img :src="assetUrl(item.coverImage)" :alt="item.name"></div>
             <div class="homestay-info"><h3>{{ item.name }}</h3><p class="description">{{ getHomestaySummary(item) }}</p><p class="address">📍 {{ getHomestayAddress(item) }}</p><span class="price">¥{{ item.price }} <small>/晚</small></span></div>
           </div>
         </div>
@@ -1730,7 +1733,7 @@ onMounted(() => {
               class="recommendation-card"
               @click="viewHomestay(item.homestay)"
             >
-              <img v-if="item.homestay.coverImage" :src="item.homestay.coverImage" :alt="item.homestay.name">
+              <img v-if="item.homestay.coverImage" :src="assetUrl(item.homestay.coverImage)" :alt="item.homestay.name">
               <div class="recommendation-content">
                 <p class="recommendation-reason">✦ {{ item.reason }}</p>
                 <h3>{{ item.homestay.name }}</h3>
@@ -1774,7 +1777,7 @@ onMounted(() => {
               <div class="cover">
                 <img
                   v-if="item.coverImage"
-                  :src="item.coverImage"
+                  :src="assetUrl(item.coverImage)"
                   alt="民宿图片"
                 />
 
