@@ -1,0 +1,11 @@
+flowchart LR
+    R[房间] -->|1：N\n按日期记录库存| I[每日库存]
+    I --- I1((库存编号))
+    I --- I2((库存日期))
+    I --- I3((剩余库存))
+    I --- I4((版本号／乐观锁))
+
+    classDef entity fill:#ffffff,stroke:#1b4f8a,stroke-width:2px,color:#102a43;
+    classDef attribute fill:#f8fbff,stroke:#7f9bbd,stroke-width:1.3px,color:#243b53;
+    class R,I entity;
+    class I1,I2,I3,I4 attribute;

@@ -1,0 +1,17 @@
+flowchart LR
+    U[用户] -->|1：N| F[收藏记录]
+    F -->|N：1\n收藏民宿| H[民宿]
+    U -->|1：N| B[用户行为]
+    B -->|N：1\n浏览／收藏／预订| H
+
+    F --- F1((收藏时间))
+    B --- B1((行为类型))
+    B --- B2((行为时间))
+    B -->|行为数据| S[智能推荐]
+
+    classDef entity fill:#ffffff,stroke:#1b4f8a,stroke-width:2px,color:#102a43;
+    classDef attribute fill:#f8fbff,stroke:#7f9bbd,stroke-width:1.3px,color:#243b53;
+    classDef feature fill:#e8f5f1,stroke:#16756f,stroke-width:2px,color:#104d48;
+    class U,F,H,B entity;
+    class F1,B1,B2 attribute;
+    class S feature;

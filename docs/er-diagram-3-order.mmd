@@ -1,0 +1,19 @@
+flowchart TB
+    U[用户] -->|1：N\n创建订单| O[订单]
+    O -->|N：1\n预订| H[民宿]
+    O -->|N：1\n选择| T[房型]
+    O -->|N：1\n系统自动分配| R[房间]
+
+    O --- O1((订单编号))
+    O --- O2((入住日期))
+    O --- O3((退房日期))
+    O --- O4((订单总金额))
+    O --- O5((订单状态))
+    O --- O6((联系人姓名))
+    O --- O7((联系人电话))
+    O --- O8((客制化备注))
+
+    classDef entity fill:#ffffff,stroke:#1b4f8a,stroke-width:2px,color:#102a43;
+    classDef attribute fill:#f8fbff,stroke:#7f9bbd,stroke-width:1.3px,color:#243b53;
+    class U,O,H,T,R entity;
+    class O1,O2,O3,O4,O5,O6,O7,O8 attribute;

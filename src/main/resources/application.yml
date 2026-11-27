@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: minsu-booking
+
+  config:
+    import: optional:file:./application-local.yml
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/minsu_booking?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: ${JWT_SECRET:development-only-jwt-secret-key-must-have-at-least-32-bytes}
+  expiration: 86400000
+
+server:
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# MySQL always remains the source of truth. Enable Redis only after starting a
+# local Redis instance (for example: `brew services start redis`).
+inventory:
+  redis:
+    enabled: ${INVENTORY_REDIS_ENABLED:false}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}

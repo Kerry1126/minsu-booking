@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#6b7b93"/></marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-opacity=".12"/></filter>
+    <style>
+      .title { font: 700 30px 'Microsoft YaHei', Arial; fill: #172b4d; }
+      .subtitle { font: 15px 'Microsoft YaHei', Arial; fill: #6b7b93; }
+      .box { fill: #fff; stroke: #cfd9e8; stroke-width: 1.5; rx: 12; filter: url(#shadow); }
+      .head { fill: #194f91; rx: 12; }
+      .head2 { fill: #11766f; rx: 12; }
+      .head3 { fill: #8657a6; rx: 12; }
+      .name { font: 700 18px 'Microsoft YaHei', Arial; fill: #fff; }
+      .field { font: 14px 'Microsoft YaHei', Arial; fill: #34445b; }
+      .pk { fill: #d97b00; font-weight: 700; }
+      .fk { fill: #187a70; font-weight: 700; }
+      .link { stroke: #6b7b93; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .linkLabel { font: 13px 'Microsoft YaHei', Arial; fill: #4d607b; }
+      .legend { font: 13px 'Microsoft YaHei', Arial; fill: #53657e; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1200" fill="#f6f9fd"/>
+  <text x="800" y="52" text-anchor="middle" class="title">云宿民宿预订系统核心 E-R 图</text>
+  <text x="800" y="80" text-anchor="middle" class="subtitle">主键、关联字段与主要业务实体关系</text>
+
+  <!-- SYS_USER -->
+  <g transform="translate(70 130)">
+    <rect class="box" width="290" height="270"/>
+    <rect class="head" width="290" height="46"/>
+    <text x="145" y="30" text-anchor="middle" class="name">sys_user（用户）</text>
+    <text x="22" y="76" class="field"><tspan class="pk">PK</tspan>  id : bigint</text>
+    <text x="22" y="105" class="field">username : varchar(50)</text>
+    <text x="22" y="134" class="field">password : varchar(100)</text>
+    <text x="22" y="163" class="field">nickname : varchar(50)</text>
+    <text x="22" y="192" class="field">phone : varchar(20)</text>
+    <text x="22" y="221" class="field">role : varchar(20)</text>
+    <text x="22" y="250" class="field">status : tinyint</text>
+  </g>
+
+  <!-- HOMESTAY -->
+  <g transform="translate(580 130)">
+    <rect class="box" width="310" height="270"/>
+    <rect class="head2" width="310" height="46"/>
+    <text x="155" y="30" text-anchor="middle" class="name">homestay（民宿）</text>
+    <text x="22" y="76" class="field"><tspan class="pk">PK</tspan>  id : bigint</text>
+    <text x="22" y="105" class="field">name : varchar(100)</text>
+    <text x="22" y="134" class="field">description : text</text>
+    <text x="22" y="163" class="field">address : varchar(255)</text>
+    <text x="22" y="192" class="field">price : decimal(10,2)</text>
+    <text x="22" y="221" class="field">score : decimal(3,2)</text>
+    <text x="22" y="250" class="field">status : tinyint</text>
+  </g>
+
+  <!-- ROOM_TYPE -->
+  <g transform="translate(1160 130)">
+    <rect class="box" width="330" height="270"/>
+    <rect class="head3" width="330" height="46"/>
+    <text x="165" y="30" text-anchor="middle" class="name">room_type（房型）</text>
+    <text x="22" y="76" class="field"><tspan class="pk">PK</tspan>  id : bigint</text>
+    <text x="22" y="105" class="field"><tspan class="fk">FK</tspan>  homestay_id : bigint</text>
+    <text x="22" y="134" class="field">name : varchar(100)</text>
+    <text x="22" y="163" class="field">bed_type : varchar(50)</text>
+    <text x="22" y="192" class="field">max_guests : int</text>
+    <text x="22" y="221" class="field">price : decimal(10,2)</text>
+    <text x="22" y="250" class="field">total_count : int</text>
+  </g>
+
+  <!-- ROOM -->
+  <g transform="translate(1160 500)">
+    <rect class="box" width="330" height="230"/>
+    <rect class="head3" width="330" height="46"/>
+    <text x="165" y="30" text-anchor="middle" class="name">room（具体房间）</text>
+    <text x="22" y="76" class="field"><tspan class="pk">PK</tspan>  id : bigint</text>
+    <text x="22" y="105" class="field"><tspan class="fk">FK</tspan>  homestay_id : bigint</text>
+    <text x="22" y="134" class="field"><tspan class="fk">FK</tspan>  room_type_id : bigint</text>
+    <text x="22" y="163" class="field">room_number : varchar(20)</text>
+    <text x="22" y="192" class="field">status : tinyint</text>
+  </g>
+
+  <!-- ORDERS -->
+  <g transform="translate(590 520)">
+    <rect class="box" width="350" height="380"/>
+    <rect class="head" width="350" height="46"/>
+    <text x="175" y="30" text-anchor="middle" class="name">orders（预订订单）</text>
+    <text x="22" y="76" class="field"><tspan class="pk">PK</tspan>  id : bigint</text>
+    <text x="22" y="105" class="field">order_no : varchar(50)</text>
+    <text x="22" y="134" class="field"><tspan class="fk">FK</tspan>  user_id : bigint</text>
+    <text x="22" y="163" class="field"><tspan class="fk">FK</tspan>  homestay_id : bigint</text>
+    <text x="22" y="192" class="field"><tspan class="fk">FK</tspan>  room_type_id : bigint</text>
+    <text x="22" y="221" class="field"><tspan class="fk">FK</tspan>  room_id : bigint</text>
+    <text x="22" y="250" class="field">check_in_date : date</text>
+    <text x="22" y="279" class="field">check_out_date : date</text>
+    <text x="22" y="308" class="field">total_price : decimal(10,2)</text>
+    <text x="22" y="337" class="field">status : varchar(30)</text>
+    <text x="22" y="366" class="field">contact_name / contact_phone</text>
+  </g>
+
+  <!-- INVENTORY -->
+  <g transform="translate(1160 820)">
+    <rect class="box" width="330" height="220"/>
+    <rect class="head2" width="330" height="46"/>
+    <text x="165" y="30" text-anchor="middle" class="name">room_inventory（每日库存）</text>
+    <text x="22" y="76" class="field"><tspan class="pk">PK</tspan>  id : bigint</text>
+    <text x="22" y="105" class="field"><tspan class="fk">FK</tspan>  room_id : bigint</text>
+    <text x="22" y="134" class="field">inventory_date : date</text>
+    <text x="22" y="163" class="field">stock : int</text>
+    <text x="22" y="192" class="field">version : int（乐观锁）</text>
+  </g>
+
+  <!-- FAVORITE -->
+  <g transform="translate(70 550)">
+    <rect class="box" width="290" height="180"/>
+    <rect class="head2" width="290" height="46"/>
+    <text x="145" y="30" text-anchor="middle" class="name">favorite（收藏）</text>
+    <text x="22" y="76" class="field"><tspan class="pk">PK</tspan>  id : bigint</text>
+    <text x="22" y="105" class="field"><tspan class="fk">FK</tspan>  user_id : bigint</text>
+    <text x="22" y="134" class="field"><tspan class="fk">FK</tspan>  homestay_id : bigint</text>
+    <text x="22" y="163" class="field">create_time : datetime</text>
+  </g>
+
+  <!-- USER_BEHAVIOR -->
+  <g transform="translate(70 820)">
+    <rect class="box" width="350" height="190"/>
+    <rect class="head2" width="350" height="46"/>
+    <text x="175" y="30" text-anchor="middle" class="name">user_behavior（用户行为）</text>
+    <text x="22" y="76" class="field"><tspan class="pk">PK</tspan>  id : bigint</text>
+    <text x="22" y="105" class="field"><tspan class="fk">FK</tspan>  user_id : bigint</text>
+    <text x="22" y="134" class="field"><tspan class="fk">FK</tspan>  homestay_id : bigint</text>
+    <text x="22" y="163" class="field">behavior_type : varchar(20)</text>
+  </g>
+
+  <!-- relation lines -->
+  <path class="link" d="M890 265 C990 265 1065 265 1160 265"/><text x="1005" y="250" class="linkLabel">1 : N（设置房型）</text>
+  <path class="link" d="M1325 400 L1325 500"/><text x="1342" y="458" class="linkLabel">1 : N</text>
+  <path class="link" d="M890 350 C1000 350 1050 490 1160 575"/><text x="1008" y="425" class="linkLabel">1 : N（具体房间）</text>
+  <path class="link" d="M360 265 C470 265 470 650 590 650"/><text x="427" y="447" class="linkLabel">1 : N（创建订单）</text>
+  <path class="link" d="M735 400 L735 520"/><text x="748" y="475" class="linkLabel">1 : N（被预订）</text>
+  <path class="link" d="M1160 330 C1050 350 1040 610 940 685"/><text x="1048" y="497" class="linkLabel">1 : N（选择房型）</text>
+  <path class="link" d="M1160 620 L940 720"/><text x="1030" y="680" class="linkLabel">1 : N（分配房间）</text>
+  <path class="link" d="M1325 730 L1325 820"/><text x="1342" y="785" class="linkLabel">1 : N（每日库存）</text>
+  <path class="link" d="M220 400 L220 550"/><text x="236" y="482" class="linkLabel">1 : N</text>
+  <path class="link" d="M360 630 C455 610 480 300 580 300"/><text x="413" y="537" class="linkLabel">N : 1（收藏民宿）</text>
+  <path class="link" d="M220 400 L220 820"/><text x="236" y="770" class="linkLabel">1 : N</text>
+  <path class="link" d="M420 900 C530 880 505 390 580 365"/><text x="466" y="748" class="linkLabel">N : 1（行为关联）</text>
+
+  <rect x="500" y="970" width="430" height="88" rx="10" fill="#eef5ff" stroke="#cfe0f5"/>
+  <text x="520" y="998" class="legend"><tspan class="pk">PK</tspan> 主键　<tspan class="fk">FK</tspan> 关联字段　　每日库存表通过 stock 与 version 实现库存校验和乐观锁控制</text>
+  <text x="520" y="1027" class="legend">收藏表、用户行为表分别为收藏功能与智能推荐功能提供数据基础。</text>
+</svg>

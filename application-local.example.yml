@@ -1,0 +1,10 @@
+# Copy this file to application-local.yml for local development.
+# Do not commit application-local.yml: it may contain your personal database password.
+spring:
+  datasource:
+    username: root
+    password: 请填写本机MySQL密码
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173

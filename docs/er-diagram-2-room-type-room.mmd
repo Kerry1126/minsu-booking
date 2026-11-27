@@ -1,0 +1,19 @@
+flowchart LR
+    H[民宿] -->|1：N\n设置房型| T[房型]
+    H -->|1：N\n拥有房间| R[房间]
+    T -->|1：N\n包含| R
+
+    T --- T1((房型编号))
+    T --- T2((房型名称))
+    T --- T3((床型))
+    T --- T4((最大入住人数))
+    T --- T5((每晚价格))
+    R --- R1((房间编号))
+    R --- R2((房间号))
+    R --- R3((房间状态))
+    R --- R4((房间价格))
+
+    classDef entity fill:#ffffff,stroke:#1b4f8a,stroke-width:2px,color:#102a43;
+    classDef attribute fill:#f8fbff,stroke:#7f9bbd,stroke-width:1.3px,color:#243b53;
+    class H,T,R entity;
+    class T1,T2,T3,T4,T5,R1,R2,R3,R4 attribute;

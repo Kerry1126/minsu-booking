@@ -1,0 +1,2249 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Microsoft YaHei",
+    Arial,
+    sans-serif;
+  background: #f5f7fb;
+  color: #333;
+}
+
+#app {
+  width: 100%;
+}
+
+
+/* ===== 登录页 ===== */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(135deg,#dbeafe,#f8fafc);
+}
+
+.login-card {
+  width: 420px;
+  padding: 45px;
+  background: white;
+  border-radius: 24px;
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.12);
+}
+
+.logo {
+  text-align:center;
+  font-size:42px;
+  font-weight:bold;
+  color:#2563eb;
+}
+
+.login-card h1 {
+  text-align:center;
+  margin:15px 0 8px;
+}
+
+.subtitle {
+  text-align:center;
+  color:#888;
+  margin-bottom:35px;
+}
+
+.input-box {
+  margin-bottom:18px;
+}
+
+.input-box input {
+  width:100%;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:12px;
+  font-size:15px;
+}
+
+.login-btn {
+  width:100%;
+  background:#2563eb;
+}
+
+
+/* ===== 通用按钮 ===== */
+
+button {
+  border:none;
+  border-radius:10px;
+  padding:10px 18px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover {
+  opacity:.85;
+}
+
+
+/* ===== 首页 ===== */
+
+.home-page {
+  min-height:100vh;
+}
+
+
+.header {
+  height:72px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 50px;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+
+
+.brand {
+  font-size:28px;
+  font-weight:bold;
+  color:#2563eb;
+}
+
+
+.user-area {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+
+.user-area button {
+  width:auto;
+}
+
+
+.home-content {
+  max-width:1300px;
+  margin:auto;
+  padding:35px;
+}
+
+
+/* ===== 管理后台 ===== */
+
+.admin-page,
+.orders-page {
+  background:white;
+  border-radius:20px;
+  padding:35px;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.05);
+}
+
+
+.admin-title h1,
+.orders-title h1 {
+  text-align:left;
+}
+
+
+.admin-stats {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:20px;
+  margin:30px 0;
+}
+
+
+.admin-stat-card {
+  background:#f8fafc;
+  border-radius:16px;
+  padding:25px;
+  text-align:center;
+}
+
+
+.admin-stat-card strong {
+  display:block;
+  font-size:30px;
+  margin-top:12px;
+  color:#2563eb;
+}
+
+
+.admin-section {
+  margin-top:35px;
+}
+
+
+.admin-section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+
+.admin-table {
+  background:#fafafa;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+
+.admin-table-row {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  padding:15px;
+  align-items:center;
+  border-bottom:1px solid #eee;
+}
+
+
+.admin-table-head {
+  background:#eef2ff;
+  font-weight:bold;
+}
+
+
+.admin-action-btn {
+  width:auto;
+}
+
+
+/* ===== 房型 ===== */
+
+.room-list {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+
+.room-card {
+  background:white;
+  border-radius:18px;
+  padding:25px;
+  box-shadow:
+    0 8px 25px rgba(0,0,0,.08);
+}
+
+
+.room-price {
+  color:#2563eb;
+  font-size:22px;
+  font-weight:bold;
+}
+
+
+/* ===== 订单 ===== */
+
+.order-card {
+  background:#fff;
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:20px;
+  box-shadow:
+    0 5px 20px rgba(0,0,0,.06);
+}
+
+
+/* ===== 表单 ===== */
+
+input,
+textarea,
+select {
+  border:1px solid #ddd;
+  padding:12px;
+  border-radius:10px;
+}
+
+
+/* ===== 移动端 ===== */
+
+@media(max-width:900px){
+
+  .admin-stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .room-list {
+    grid-template-columns:1fr;
+  }
+
+  .header {
+    padding:0 20px;
+  }
+
+  .home-content {
+    padding:20px;
+  }
+
+}
+
+
+/* ===== 图片自适应 ===== */
+
+img {
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+
+
+/* 民宿图片 */
+
+.homestay-card img,
+.homestay-image {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:16px;
+}
+
+
+/* 内容防溢出 */
+
+.home-content,
+.admin-page,
+.orders-page {
+  width:100%;
+  overflow:hidden;
+}
+
+
+/* 小屏幕调整 */
+
+@media(max-width:768px){
+
+  .header {
+    flex-direction:column;
+    height:auto;
+    padding:20px;
+    gap:15px;
+  }
+
+
+  .user-area {
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+
+  .admin-table {
+    overflow-x:auto;
+  }
+
+
+  .admin-table-row {
+    min-width:700px;
+  }
+
+
+  .login-card {
+    width:90%;
+    padding:30px;
+  }
+
+}
+
+
+.admin-table-row {
+  display: grid;
+  grid-template-columns: 60px 150px 120px 100px 100px 100px 100px;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-table-row button {
+  width: auto;
+  padding: 8px 12px;
+}
+
+
+/* ===== 响应式布局修复 ===== */
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+  max-width: 100%;
+}
+
+.home-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.header {
+  width: 100%;
+  padding: 18px clamp(20px, 5vw, 70px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.user-area button {
+  width: auto;
+  min-width: 90px;
+}
+
+.home-content {
+  width: min(1400px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 30px 0 60px;
+}
+
+.admin-page,
+.orders-page {
+  width: 100%;
+}
+
+.admin-section {
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.admin-table {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+}
+
+.admin-table-row {
+  min-width: 760px;
+}
+
+.admin-table-head {
+  white-space: nowrap;
+}
+
+.admin-add-form {
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.admin-add-form textarea {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+}
+
+.admin-add-form button {
+  grid-column: 1 / -1;
+}
+
+.room-card,
+.order-card {
+  max-width: 100%;
+}
+
+.room-card img,
+.room-card .cover-image,
+.homestay-card img {
+  width: 100%;
+  max-width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .home-content {
+    width: calc(100% - 28px);
+    padding-top: 20px;
+  }
+
+  .header {
+    padding: 16px 20px;
+  }
+
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-add-form textarea,
+  .admin-add-form button {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-content {
+    width: calc(100% - 20px);
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .user-area {
+    width: 100%;
+  }
+
+  .user-area span {
+    width: 100%;
+  }
+
+  .user-area button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-section-title {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .admin-section-title button {
+    width: auto;
+  }
+
+  .login-card {
+    width: calc(100% - 32px);
+    max-width: 380px;
+    padding: 30px 24px;
+  }
+
+  .room-card img,
+  .room-card .cover-image,
+  .homestay-card img {
+    height: 180px;
+  }
+}
+
+@media (max-width: 400px) {
+  .user-area button {
+    flex-basis: 100%;
+  }
+
+  .login-card {
+    width: calc(100% - 24px);
+    padding: 26px 20px;
+  }
+}
+
+
+/* 登录页微调 */
+.login-card {
+  transform: translateY(-10px);
+}
+
+.logo {
+  letter-spacing: 4px;
+}
+
+.login-card h1 {
+  color: #222;
+  font-weight: 700;
+}
+
+.login-btn {
+  margin-top: 8px;
+}
+
+
+/* ===== 登录页新版视觉 ===== */
+
+.login-page {
+  min-height: 100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:
+    linear-gradient(
+      135deg,
+      #f7faff 0%,
+      #eef4fc 50%,
+      #f8f5ef 100%
+    );
+}
+
+
+.login-card {
+  width:400px;
+  padding:48px 38px;
+  background:rgba(255,255,255,.92);
+  border-radius:24px;
+  box-shadow:
+    0 8px 30px rgba(0,0,0,.08);
+  backdrop-filter:blur(10px);
+}
+
+
+.logo {
+  text-align:center;
+  font-size:46px;
+  font-weight:800;
+  letter-spacing:5px;
+  color:#3b6ea8;
+  margin-bottom:14px;
+}
+
+
+.login-card h1 {
+  font-size:26px;
+  color:#222;
+  font-weight:700;
+  margin:0;
+}
+
+
+.subtitle {
+  margin:14px 0 35px;
+  text-align:center;
+  color:#888;
+  font-size:14px;
+}
+
+
+.input-box {
+  margin-bottom:18px;
+}
+
+
+.input-box input {
+  width:100%;
+  height:48px;
+  padding:0 16px;
+  border:1px solid #dde3ee;
+  border-radius:10px;
+  font-size:15px;
+  transition:.2s;
+}
+
+
+.input-box input:hover {
+  border-color:#b9c8dc;
+}
+
+
+.input-box input:focus {
+  outline:none;
+  border-color:#3b6ea8;
+  box-shadow:
+    0 0 0 3px rgba(59,110,168,.15);
+}
+
+
+.login-btn {
+  width:100%;
+  height:48px;
+  margin-top:8px;
+  border-radius:10px;
+  background:#3b6ea8;
+  font-size:16px;
+  transition:.2s;
+}
+
+
+.login-btn:hover {
+  background:#315d91;
+  transform:translateY(-1px);
+}
+
+
+.register button {
+  background:none;
+  color:#3b6ea8;
+  padding:8px;
+  font-size:14px;
+}
+
+
+.register button:hover {
+  text-decoration:underline;
+  opacity:1;
+}
+
+
+/* ===== 首页民宿展示优化 ===== */
+
+.home-content {
+  width:min(1400px, calc(100% - 60px));
+  margin:auto;
+}
+
+
+.homestay-list {
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fill,minmax(280px,1fr));
+  gap:24px;
+}
+
+
+.homestay-card {
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:
+    0 8px 25px rgba(0,0,0,.06);
+  transition:.25s;
+}
+
+
+.homestay-card:hover {
+  transform:translateY(-5px);
+  box-shadow:
+    0 15px 35px rgba(0,0,0,.1);
+}
+
+
+.homestay-card img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+
+.homestay-card-content {
+  padding:20px;
+}
+
+
+.homestay-card h2,
+.homestay-card h3 {
+  margin:0 0 10px;
+  color:#222;
+}
+
+
+.homestay-card p {
+  color:#777;
+  line-height:1.6;
+}
+
+
+.price {
+  color:#3b6ea8;
+  font-size:22px;
+  font-weight:700;
+}
+
+
+.price small {
+  font-size:14px;
+  font-weight:normal;
+  color:#888;
+}
+
+
+@media(max-width:700px){
+
+.home-content {
+ width:calc(100% - 30px);
+}
+
+}
+
+/* ===== 左右分栏登录页 ===== */
+.login-page {
+  padding: 32px;
+  background: linear-gradient(135deg, #edf4ff 0%, #f7fafc 55%, #eef7f4 100%);
+}
+
+.login-shell {
+  width: min(1040px, 100%);
+  min-height: 610px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(31, 65, 105, .16);
+}
+
+.login-brand-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(255,255,255,.18) 0 4%, transparent 4.5%),
+    linear-gradient(145deg, #174a73, #2f739a 52%, #79a69b);
+}
+
+.brand-logo-mark {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 20px;
+  background: rgba(255,255,255,.13);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.brand-eyebrow,
+.form-kicker {
+  margin: 0 0 12px;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.login-brand-panel h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(42px, 5vw, 62px);
+  letter-spacing: 4px;
+}
+
+.login-brand-panel > p:not(.brand-eyebrow) {
+  max-width: 340px;
+  margin: 20px 0 34px;
+  color: rgba(255,255,255,.82);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.brand-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand-points span {
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 999px;
+  font-size: 13px;
+  background: rgba(255,255,255,.08);
+}
+
+.login-card.login-form-panel {
+  width: auto;
+  margin: 0;
+  padding: 78px 64px;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  background: #fff;
+}
+
+.login-form-panel .form-kicker {
+  color: #3b6ea8;
+}
+
+.login-form-panel h2 {
+  margin: 0;
+  color: #1d2d3c;
+  font-size: 30px;
+}
+
+.login-form-panel .subtitle {
+  margin: 12px 0 34px;
+  text-align: left;
+  color: #748090;
+}
+
+.login-form-panel .input-box input {
+  padding: 15px 16px;
+  border-color: #dce5ed;
+  background: #fbfcfd;
+}
+
+.login-form-panel .login-btn {
+  height: 50px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: #2d6d91;
+}
+
+/* ===== 民宿详情体验信息 ===== */
+.stay-guide {
+  margin: 28px 0;
+  padding: 30px;
+  border: 1px solid #e3ecf7;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f8fbff 0%, #f3f8fd 100%);
+}
+
+.stay-guide-intro span {
+  color: #3972a8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.stay-guide-intro h2 {
+  margin: 8px 0 10px;
+  color: #173c63;
+  font-size: 26px;
+}
+
+.stay-guide-intro > p {
+  max-width: 760px;
+  margin: 0;
+  color: #617187;
+  line-height: 1.8;
+}
+
+.stay-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.stay-guide-item {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #e3ebf5;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .86);
+}
+
+.stay-guide-icon {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+  background: #3b6ea8;
+  font-size: 18px;
+}
+
+.stay-guide-item h3 {
+  margin: 2px 0 8px;
+  color: #23476e;
+  font-size: 16px;
+}
+
+.stay-guide-item p {
+  margin: 0;
+  color: #68778a;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.stay-guide-service {
+  grid-column: 1 / -1;
+  background: linear-gradient(90deg, rgba(255,255,255,.9), rgba(245,250,255,.9));
+}
+
+@media (max-width: 760px) {
+  .stay-guide { padding: 24px 20px; }
+  .stay-guide-grid { grid-template-columns: 1fr; }
+}
+
+.login-form-panel .message {
+  min-height: 22px;
+  margin-top: 14px;
+}
+
+.login-form-panel .register {
+  margin-top: 6px;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-shell {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    border-radius: 22px;
+  }
+
+  .login-brand-panel {
+    min-height: 250px;
+    padding: 42px 32px;
+  }
+
+  .brand-logo-mark {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 18px;
+    font-size: 25px;
+  }
+
+  .login-brand-panel h1 {
+    font-size: 40px;
+  }
+
+  .login-brand-panel > p:not(.brand-eyebrow) {
+    margin: 12px 0 22px;
+  }
+
+  .login-card.login-form-panel {
+    padding: 42px 32px;
+  }
+}
+
+/* ===== 登录页自适应与深蓝品牌背景 ===== */
+.login-page {
+  min-height: 100dvh;
+  padding: clamp(16px, 3vw, 48px);
+  box-sizing: border-box;
+}
+
+.login-shell {
+  width: min(1120px, 100%);
+  min-height: min(640px, calc(100dvh - clamp(32px, 6vw, 96px)));
+  grid-template-columns: minmax(0, 1.08fr) minmax(380px, .92fr);
+}
+
+.login-brand-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(42px, 6vw, 76px);
+  background:
+    radial-gradient(ellipse 82% 48% at 12% 96%, rgba(73, 133, 190, .36), transparent 64%),
+    radial-gradient(circle at 90% 8%, rgba(113, 173, 231, .25), transparent 30%),
+    linear-gradient(142deg, #0a2342 0%, #123f70 48%, #24669a 100%);
+}
+
+.login-brand-panel::before,
+.login-brand-panel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.login-brand-panel::before {
+  width: 72%;
+  height: 44%;
+  left: -14%;
+  bottom: -14%;
+  border-radius: 50% 50% 0 0;
+  border-top: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 -42px 0 -12px rgba(255,255,255,.06), 0 -88px 0 -34px rgba(255,255,255,.045);
+  transform: rotate(-8deg);
+}
+
+.login-brand-panel::after {
+  width: 360px;
+  height: 360px;
+  top: -180px;
+  right: -138px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 42px rgba(255,255,255,.04), 0 0 0 104px rgba(255,255,255,.025);
+}
+
+.login-card.login-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(40px, 5.5vw, 78px);
+}
+
+@media (max-width: 860px) {
+  .login-shell { grid-template-columns: minmax(0, 1fr) minmax(330px, .9fr); }
+  .login-brand-panel { padding: 44px; }
+  .login-brand-panel h1 { font-size: clamp(38px, 6vw, 52px); }
+}
+
+@media (max-width: 700px) {
+  .login-shell { min-height: 0; grid-template-columns: 1fr; }
+  .login-brand-panel { min-height: 235px; padding: 38px 30px; }
+  .login-brand-panel::before { width: 76%; height: 40%; }
+  .login-card.login-form-panel { padding: 40px 30px; }
+}
+
+@media(max-width:700px){
+
+.homestay-list {
+ grid-template-columns:1fr;
+}
+
+.homestay-card img {
+ height:190px;
+}
+
+}
+
+
+/* ===== 民宿首页产品化优化 ===== */
+
+.recommendation-section {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto 30px;
+  padding: 26px;
+  border: 1px solid #dbe9f8;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f4f9ff, #f9fcff);
+}
+
+.recommendation-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.recommendation-heading span {
+  color: #3b6ea8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.recommendation-heading h2 {
+  margin: 5px 0 0;
+  color: #183e66;
+}
+
+.recommendation-heading > p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.recommendation-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.recommendation-card {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #e3edf7;
+  border-radius: 16px;
+  cursor: pointer;
+  background: #fff;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.recommendation-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(35, 81, 127, .12);
+}
+
+.recommendation-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 142px;
+  object-fit: cover;
+}
+
+.recommendation-content {
+  min-width: 0;
+  padding: 14px;
+}
+
+.recommendation-content h3 {
+  margin: 7px 0;
+  overflow: hidden;
+  color: #263d56;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recommendation-content > p:not(.recommendation-reason) {
+  overflow: hidden;
+  margin: 0 0 11px;
+  color: #6f7f91;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recommendation-reason {
+  overflow: hidden;
+  margin: 0;
+  color: #3b6ea8;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recommendation-content strong { color: #d66b3d; }
+.recommendation-content small { color: #8b96a5; font-weight: 400; }
+
+@media (max-width: 900px) {
+  .recommendation-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .recommendation-section { width: calc(100% - 30px); padding: 20px; }
+  .recommendation-heading { align-items: start; flex-direction: column; }
+}
+
+
+/* 页面顶部 */
+
+.header {
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid #edf1f7;
+}
+
+
+.brand {
+  color:#3b6ea8;
+  font-size:30px;
+  letter-spacing:2px;
+}
+
+
+/* 搜索区域 */
+
+.search-box,
+.search-area {
+  background:white;
+  padding:24px;
+  border-radius:22px;
+  box-shadow:
+    0 8px 25px rgba(0,0,0,.05);
+  margin-bottom:32px;
+}
+
+
+.search-box input,
+.search-area input {
+  height:46px;
+  padding:0 18px;
+  border-radius:14px;
+  border:1px solid #dde3ee;
+  font-size:15px;
+}
+
+
+.search-box input:focus,
+.search-area input:focus {
+  outline:none;
+  border-color:#3b6ea8;
+  box-shadow:
+    0 0 0 3px rgba(59,110,168,.12);
+}
+
+
+/* 搜索按钮 */
+
+.search-box button,
+.search-area button {
+  width:auto;
+  min-width:100px;
+  border-radius:14px;
+}
+
+
+.search-box button:first-of-type,
+.search-area button:first-of-type {
+  background:#3b6ea8;
+}
+
+
+.search-box button:last-of-type,
+.search-area button:last-of-type {
+  background:white;
+  color:#666;
+  border:1px solid #ddd;
+}
+
+
+/* 民宿列表 */
+
+.homestay-list {
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fill,minmax(300px,1fr));
+  gap:28px;
+}
+
+
+/* 卡片 */
+
+.homestay-card {
+  background:white;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.06);
+  transition:.25s;
+}
+
+
+.homestay-card:hover {
+  transform:translateY(-6px);
+  box-shadow:
+    0 18px 40px rgba(0,0,0,.12);
+}
+
+
+.homestay-card img {
+  width:100%;
+  height:230px;
+  object-fit:cover;
+}
+
+
+.homestay-card-content {
+  padding:22px;
+}
+
+
+.homestay-card h2,
+.homestay-card h3 {
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+
+.homestay-card p {
+  color:#777;
+  line-height:1.7;
+  margin:8px 0;
+}
+
+
+.homestay-card .price {
+  margin-top:16px;
+  color:#3b6ea8;
+  font-size:24px;
+  font-weight:700;
+}
+
+
+.homestay-card .rating {
+  color:#f59e0b;
+}
+
+
+/* 图片为空时 */
+
+.homestay-card img[src=""],
+.homestay-card img:not([src]) {
+  background:
+    linear-gradient(
+      135deg,
+      #eef4fc,
+      #f8f5ef
+    );
+}
+
+
+@media(max-width:700px){
+
+.homestay-list {
+ grid-template-columns:1fr;
+}
+
+.search-box,
+.search-area {
+ padding:18px;
+}
+
+}
+
+
+/* ===== 民宿详情页优化 ===== */
+
+.detail-page {
+  background:white;
+  border-radius:28px;
+  padding:32px;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.06);
+}
+
+
+.detail-page img {
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:24px;
+  margin-bottom:30px;
+}
+
+
+.detail-page h1 {
+  text-align:left;
+  font-size:32px;
+  margin:10px 0 18px;
+  color:#222;
+}
+
+
+.detail-page p {
+  color:#666;
+  line-height:1.8;
+  font-size:16px;
+}
+
+
+.detail-page .price {
+  color:#3b6ea8;
+  font-size:28px;
+  font-weight:700;
+  margin:20px 0;
+}
+
+
+.detail-page small {
+  font-size:14px;
+  color:#888;
+}
+
+
+/* 房型选择 */
+
+.homestay-section {
+  margin-top:35px;
+}
+
+
+.homestay-section h2 {
+  font-size:26px;
+  margin-bottom:22px;
+}
+
+
+.room-list {
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fill,minmax(280px,1fr));
+  gap:22px;
+}
+
+
+.room-card {
+  background:#fff;
+  border:1px solid #edf1f7;
+  border-radius:20px;
+  padding:24px;
+  transition:.25s;
+}
+
+
+.room-card:hover {
+  transform:translateY(-5px);
+  box-shadow:
+  0 12px 30px rgba(0,0,0,.08);
+}
+
+
+.room-card h3 {
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+
+.room-card p {
+  font-size:14px;
+}
+
+
+.room-price {
+  color:#3b6ea8;
+  font-size:24px;
+  font-weight:bold;
+  margin-top:18px;
+}
+
+
+.room-price small {
+  font-size:14px;
+  color:#888;
+}
+
+
+@media(max-width:700px){
+
+.detail-page {
+ padding:20px;
+}
+
+.detail-page img {
+ height:240px;
+}
+
+.detail-page h1 {
+ font-size:26px;
+}
+
+}
+
+
+/* ===== 房型选择优化 ===== */
+
+.room-list {
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fill,minmax(300px,1fr));
+  gap:24px;
+}
+
+
+.room-card {
+  background:white;
+  border-radius:24px;
+  padding:26px;
+  border:1px solid #edf1f7;
+  transition:.25s;
+}
+
+
+.room-card:hover {
+  transform:translateY(-5px);
+  box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+}
+
+.room-card.room-card--disabled {
+  cursor: not-allowed;
+  opacity: .52;
+  filter: grayscale(.25);
+}
+
+.room-card.room-card--disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.room-availability {
+  margin-top: 14px;
+  color: #3b6ea8 !important;
+  font-weight: 600;
+}
+
+.room-card--disabled .room-availability {
+  color: #9a5c5c !important;
+}
+
+
+.room-card h3 {
+  font-size:22px;
+  color:#222;
+  margin-bottom:15px;
+}
+
+
+.room-card p {
+  color:#666;
+  line-height:1.7;
+}
+
+
+.room-card .room-meta {
+  display:flex;
+  gap:18px;
+  margin-top:18px;
+  color:#777;
+  font-size:14px;
+}
+
+
+.room-price {
+  margin-top:20px;
+  font-size:26px;
+  font-weight:700;
+  color:#3b6ea8;
+}
+
+
+.room-price small {
+  font-size:14px;
+  color:#888;
+}
+
+
+.room-card button {
+  margin-top:20px;
+  height:44px;
+  border-radius:12px;
+}
+
+
+/* 预订区域 */
+
+.booking-box {
+  background:white;
+  border-radius:24px;
+  padding:30px;
+  margin-top:30px;
+  box-shadow:
+    0 8px 25px rgba(0,0,0,.05);
+}
+
+
+.booking-box input,
+.booking-box select {
+  height:45px;
+  border-radius:12px;
+  border:1px solid #dde3ee;
+  padding:0 14px;
+}
+
+
+.booking-box input:focus,
+.booking-box select:focus {
+  outline:none;
+  border-color:#3b6ea8;
+}
+
+
+@media(max-width:700px){
+
+.room-list {
+ grid-template-columns:1fr;
+}
+
+}
+
+
+/* ===== booking page polish ===== */
+
+.selected-room {
+  background: #f7f8fa;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin: 12px 0 20px;
+  color: #555;
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.date-row > div {
+  display: flex;
+  flex-direction: column;
+}
+
+input,
+select,
+textarea {
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  padding: 12px 14px;
+  font-size: 14px;
+  transition: .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #1677ff;
+  box-shadow: 0 0 0 3px rgba(22,119,255,.12);
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.booking-btn {
+  flex: 1;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: #1677ff;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.cancel-booking-btn {
+  width: 100px;
+  height: 44px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #ddd;
+  color: #666;
+  cursor: pointer;
+}
+
+.booking-btn:hover {
+  opacity: .9;
+}
+
+.cancel-booking-btn:hover {
+  background: #f7f7f7;
+}
+
+.payment-mask { position: fixed; z-index: 1000; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(8, 24, 52, .62); backdrop-filter: blur(4px); }
+.payment-dialog { position: relative; width: min(100%, 390px); max-height: calc(100vh - 32px); overflow-y: auto; padding: 24px 30px; text-align: center; background: #fff; border-radius: 22px; box-shadow: 0 22px 60px rgba(0, 0, 0, .28); }
+.payment-close { position: absolute; top: 12px; right: 15px; width: 32px; height: 32px; border: 0; border-radius: 50%; color: #637083; background: #f2f5f9; font-size: 24px; line-height: 28px; cursor: pointer; }
+.payment-tag { display: inline-block; padding: 5px 10px; border-radius: 99px; color: #1769aa; background: #eaf5ff; font-size: 12px; }
+.payment-dialog h2 { margin: 15px 0 8px; color: #162c50; font-size: 23px; }
+.payment-stay, .payment-tip, .payment-no { margin: 0; color: #718096; font-size: 13px; }
+.payment-summary { display: flex; justify-content: space-between; align-items: center; margin: 20px 0; padding: 13px 14px; border-radius: 12px; color: #617187; background: #f6f9fd; font-size: 13px; }
+.payment-summary strong { color: #e55338; font-size: 16px; }
+.payment-qr { display: grid; grid-template-columns: repeat(21, 1fr); width: 176px; height: 176px; margin: 14px auto 10px; padding: 7px; background: #fff; border: 1px solid #e4e9f0; box-shadow: 0 5px 15px rgba(18, 48, 90, .08); }
+.payment-qr i { background: #fff; }
+.payment-qr i.payment-qr--dark { background: #172b4d; }
+.payment-no { margin-top: 9px; font-size: 11px; }
+.payment-confirm, .payment-cancel { width: 100%; height: 44px; border-radius: 10px; font-size: 15px; cursor: pointer; }
+.payment-confirm { margin-top: 15px; border: 0; color: #fff; background: #1677ff; }
+.payment-cancel { margin-top: 9px; border: 1px solid #d9e0ea; color: #66758a; background: #fff; }
+.payment-confirm:disabled, .payment-cancel:disabled, .payment-close:disabled { cursor: not-allowed; opacity: .65; }
+
+.admin-order-filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.admin-order-filters button { height: 32px; padding: 0 11px; border: 1px solid #dbe3ee; border-radius: 8px; color: #617087; background: #fff; cursor: pointer; font-size: 13px; }
+.admin-order-filters button:hover, .admin-order-filters button.active { border-color: #1677ff; color: #fff; background: #1677ff; }
+.admin-order-filters + .admin-action-btn { display: none; }
+
+@media (max-width: 700px) {
+  .date-row {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-actions {
+    flex-direction: column;
+  }
+
+  .cancel-booking-btn {
+    width: 100%;
+  }
+}
+
+
+/* ===== booking section card layout ===== */
+
+/* 预订区域 */
+.booking-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+}
+
+/* 房型选择区域 */
+.room-section {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 32px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+}
+
+/* 区域标题 */
+.booking-card h2,
+.room-section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+
+/* 房型列表间距 */
+.room-list {
+  display: grid;
+  gap: 18px;
+}
+
+
+/* 页面背景加强层次 */
+.booking-card,
+.room-section {
+  border: 1px solid #f0f0f0;
+}
+
+
+@media (max-width:700px) {
+
+  .booking-card,
+  .room-section {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+}
+
+
+/* ===== detail page polish ===== */
+
+.detail-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  margin-bottom: 32px;
+}
+
+.detail-cover > img {
+  display: block;
+  width: 100%;
+  height: min(52vw, 480px);
+  object-fit: cover;
+}
+
+.gallery-thumbnails {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  overflow-x: auto;
+  background: #f8fafc;
+}
+
+.gallery-thumbnails button {
+  flex: 0 0 86px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff;
+}
+
+.gallery-thumbnails button.active { border-color: #1677ff; }
+.gallery-thumbnails img { width: 100%; height: 100%; object-fit: cover; }
+
+.favorite-btn {
+  display: block;
+  margin-top: 16px;
+  padding: 9px 14px;
+  border: 1px solid #d7e1ee;
+  border-radius: 20px;
+  color: #53657e;
+  background: #fff;
+  cursor: pointer;
+}
+
+.favorite-btn.active { border-color: #e85d75; color: #d94461; background: #fff0f3; }
+
+.room-card { grid-template-columns: 160px 1fr auto; align-items: center; }
+.room-type-image { width: 140px; height: 104px; border-radius: 12px; object-fit: cover; }
+
+@media (max-width: 700px) {
+  .detail-cover > img { height: 280px; }
+  .room-card { grid-template-columns: 1fr; }
+  .room-type-image { width: 100%; height: 180px; }
+}
+
+.detail-info {
+  padding: 28px;
+}
+
+.detail-info h1 {
+  margin-bottom: 12px;
+  font-size: 28px;
+}
+
+.detail-price {
+  margin-top: 20px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.detail-score {
+  display: inline-block;
+  margin-top: 12px;
+  background: #fff7e6;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.booking-panel {
+  margin-top: 24px;
+}
+
+.room-section {
+  margin-top: 24px;
+}
+
+
+/* ===== admin dashboard polish ===== */
+
+.admin-page {
+  background: #f4f7fb;
+  padding: 28px;
+  border: 1px solid #e6ebf2;
+  border-radius: 24px;
+}
+
+.admin-title {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 100%);
+  padding: 28px;
+  border: 1px solid #dce8f8;
+  border-radius: 18px;
+  margin-bottom: 26px;
+  box-shadow: 0 8px 24px rgba(31, 71, 125, .06);
+}
+
+.admin-title h1 {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: 30px;
+}
+
+.admin-title p {
+  margin: 0;
+  color: #64748b;
+}
+
+
+/* 数据卡片 */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 26px;
+}
+
+.admin-stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #e7edf5;
+  box-shadow: 0 6px 18px rgba(31, 71, 125, .05);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.admin-stat-card:hover {
+  border-color: #9fc0e2;
+  box-shadow: 0 10px 24px rgba(31, 71, 125, .12);
+  transform: translateY(-2px);
+}
+
+.admin-stat-card span {
+  display: block;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.admin-stat-card strong {
+  font-size: 28px;
+}
+
+
+/* 管理模块 */
+
+.admin-section {
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  margin: 0 0 22px;
+  border: 1px solid #e5ebf3;
+  box-shadow: 0 6px 18px rgba(31, 71, 125, .04);
+}
+
+.admin-section[id] {
+  scroll-margin-top: 20px;
+}
+
+.admin-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.admin-section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin-section-title h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 19px;
+}
+
+.admin-section-count {
+  color: #718096;
+  font-size: 14px;
+}
+
+.admin-room-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-room-search {
+  width: min(260px, 34vw);
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid #d7e2ef;
+  border-radius: 10px;
+  outline: none;
+  color: #334155;
+  background: #f8fbff;
+}
+
+.admin-room-search:focus {
+  border-color: #3b82c4;
+  box-shadow: 0 0 0 3px rgba(59, 130, 196, .12);
+}
+
+.admin-room-empty {
+  padding: 28px;
+  color: #7a8798;
+  text-align: center;
+}
+
+
+@media(max-width:900px){
+
+  .admin-stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+}
+
+
+/* ===== admin table polish ===== */
+
+.admin-table {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e7edf5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-table-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #edf1f5;
+  color: #475569;
+  font-size: 14px;
+}
+
+.admin-table-row:last-child {
+  border-bottom: 0;
+}
+
+.admin-table-head {
+  background: #f6f8fc;
+  font-weight: 700;
+  color: #64748b;
+}
+
+
+.admin-table-row strong {
+  color: #222;
+}
+
+/* 订单管理表格 */
+.admin-orders-table .admin-table-row {
+  grid-template-columns: minmax(150px, 1.4fr) minmax(88px, .8fr) 70px minmax(120px, 1.1fr) 76px minmax(100px, 1fr) 110px 110px 90px 80px minmax(180px, 1.5fr) minmax(160px, 1.3fr);
+}
+
+.admin-orders-table .admin-order-number,
+.admin-orders-table .admin-order-user-name,
+.admin-orders-table .admin-order-homestay,
+.admin-orders-table .admin-order-room-number,
+.admin-orders-table .admin-order-room-type,
+.admin-orders-table .admin-order-date,
+ .admin-orders-table .admin-order-status,
+ .admin-orders-table .admin-order-remark {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-order-remark {
+  color: #9a5b22;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.admin-order-remark--empty {
+  color: #9aa5b1;
+}
+
+.admin-orders-table .admin-order-room-number,
+.admin-orders-table .admin-order-status {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.admin-orders-table .admin-order-user-id {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.admin-orders-table .admin-order-amount {
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-order-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.admin-order-actions .admin-action-btn {
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+.admin-room-table .admin-table-row {
+  grid-template-columns: 80px minmax(130px, 1.4fr) 90px minmax(110px, 1.1fr) 100px 80px 90px;
+}
+
+
+/* 操作按钮 */
+
+.admin-action-btn {
+  border: none;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.admin-action-btn--primary {
+  background: #2563eb;
+  color: white;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, .18);
+}
+
+.admin-action-btn--secondary {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.admin-action-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+
+/* 新增表单 */
+
+.admin-form-card {
+  background: #f8faff;
+  padding: 22px;
+  border: 1px solid #dce8f8;
+  border-radius: 14px;
+  margin: 0 0 20px;
+}
+
+.admin-form-message {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.admin-form-message {
+  grid-column: 1 / -1;
+}
+
+.admin-add-form input,
+.admin-add-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.admin-add-form textarea {
+  min-height: 90px;
+}
+
+
+/* 空状态 */
+
+.no-room {
+  text-align: center;
+  padding: 30px;
+  color: #999;
+}
+
+
+@media(max-width:700px){
+
+  .admin-page {
+    padding: 16px;
+  }
+
+  .admin-title,
+  .admin-section {
+    padding: 20px;
+  }
+
+  .admin-section-title,
+  .admin-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .admin-room-actions {
+    width: 100%;
+  }
+
+  .admin-room-search {
+    flex: 1;
+    width: auto;
+  }
+
+}
