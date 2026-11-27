@@ -1720,9 +1720,8 @@ textarea {
 .payment-stay, .payment-tip, .payment-no { margin: 0; color: #718096; font-size: 13px; }
 .payment-summary { display: flex; justify-content: space-between; align-items: center; margin: 20px 0; padding: 13px 14px; border-radius: 12px; color: #617187; background: #f6f9fd; font-size: 13px; }
 .payment-summary strong { color: #e55338; font-size: 16px; }
-.payment-qr { display: grid; grid-template-columns: repeat(21, 1fr); width: 176px; height: 176px; margin: 14px auto 10px; padding: 7px; background: #fff; border: 1px solid #e4e9f0; box-shadow: 0 5px 15px rgba(18, 48, 90, .08); }
-.payment-qr i { background: #fff; }
-.payment-qr i.payment-qr--dark { background: #172b4d; }
+.payment-qr { width: 180px; margin: 14px auto 10px; padding: 6px; background: #fff; border: 1px solid #e4e9f0; box-shadow: 0 5px 15px rgba(18, 48, 90, .08); }
+.payment-qr img { display: block; width: 100%; height: auto; }
 .payment-no { margin-top: 9px; font-size: 11px; }
 .payment-confirm, .payment-cancel { width: 100%; height: 44px; border-radius: 10px; font-size: 15px; cursor: pointer; }
 .payment-confirm { margin-top: 15px; border: 0; color: #fff; background: #1677ff; }

@@ -55,7 +55,6 @@ const booking = ref({
 })
 const bookingMessage = ref('')
 const showPayment = ref(false)
-const paymentQrCells = ref([])
 const paymentNo = ref('')
 const paying = ref(false)
 const availabilityMessage = ref('请先选择入住和退房日期，再查看房型库存')
@@ -100,25 +99,6 @@ const bookingNights = computed(() => {
 
 const bookingTotal = computed(() => bookingNights.value * Number(selectedRoomType.value?.price || 0))
 const depositAmount = computed(() => bookingTotal.value / 2)
-
-const isFinderCell = (row, column, startRow, startColumn) => {
-  const y = row - startRow
-  const x = column - startColumn
-  if (x < 0 || x > 6 || y < 0 || y > 6) return null
-  return x === 0 || x === 6 || y === 0 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4)
-}
-
-const generatePaymentQr = () => {
-  paymentNo.value = `YS${Date.now().toString().slice(-10)}${Math.floor(Math.random() * 900 + 100)}`
-  paymentQrCells.value = Array.from({ length: 441 }, (_, index) => {
-    const row = Math.floor(index / 21)
-    const column = index % 21
-    const finder = isFinderCell(row, column, 0, 0)
-      ?? isFinderCell(row, column, 0, 14)
-      ?? isFinderCell(row, column, 14, 0)
-    return finder === null ? Math.random() > 0.52 : finder
-  })
-}
 
 const homestayGuides = {
   '云宿·山景民宿': {
@@ -704,7 +684,7 @@ const openPayment = () => {
     bookingMessage.value = '请填写联系人和手机号'
     return
   }
-  generatePaymentQr()
+  paymentNo.value = `YS${Date.now().toString().slice(-12)}`
   showPayment.value = true
 }
 
@@ -1819,7 +1799,7 @@ onMounted(() => {
     <div v-if="showPayment" class="payment-mask" @click.self="!paying && (showPayment = false)">
       <section class="payment-dialog" role="dialog" aria-modal="true" aria-label="模拟支付订金">
         <button class="payment-close" :disabled="paying" @click="showPayment = false" aria-label="关闭">×</button>
-        <span class="payment-tag">模拟支付 · 不会产生真实扣款</span>
+        <span class="payment-tag">演示支付二维码 · 请勿实际付款</span>
         <h2>支付预订订金</h2>
         <p class="payment-stay">{{ selectedHomestay?.name }} · {{ selectedRoomType?.name }}</p>
         <div class="payment-summary">
@@ -1827,9 +1807,9 @@ onMounted(() => {
           <strong>需支付订金 ¥{{ depositAmount }}</strong>
         </div>
         <div class="payment-qr" aria-label="模拟支付二维码">
-          <i v-for="(cell, index) in paymentQrCells" :key="index" :class="{ 'payment-qr--dark': cell }"></i>
+          <img :src="assetUrl('/images/payment-qr.jpg')" alt="模拟支付二维码">
         </div>
-        <p class="payment-tip">请使用任意支付工具扫描二维码（仅用于系统演示）</p>
+        <p class="payment-tip">二维码仅用于界面展示，点击下方按钮即可完成系统演示</p>
         <p class="payment-no">支付单号：{{ paymentNo }}</p>
         <button class="payment-confirm" :disabled="paying" @click="submitBooking">
           {{ paying ? '正在确认支付…' : '我已完成支付' }}
