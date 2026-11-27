@@ -13,7 +13,8 @@ FROM (
 WHERE NOT EXISTS (SELECT 1 FROM homestay existing WHERE existing.name = seed.name);
 
 INSERT INTO room_type (homestay_id, name, description, bed_type, max_guests, price, total_count, status)
-SELECT h.id, options.name, options.description, options.bed_type, options.max_guests, options.price, 3, 1
+SELECT h.id, options.name, options.description, options.bed_type, options.max_guests, options.price,
+       CASE WHEN options.name = '2B2B套房' THEN 1 ELSE 3 END, 1
 FROM homestay h
 CROSS JOIN (
     SELECT '大床房' AS name, '舒适大床房，适合双人入住' AS description, '大床' AS bed_type, 2 AS max_guests, 400 AS price
@@ -25,13 +26,27 @@ WHERE NOT EXISTS (
     WHERE existing.homestay_id = h.id AND existing.name = options.name
 );
 
+-- 每家民宿只保留一间 2B2B 套房；已有订单关联的房间不做删除，避免影响历史订单。
+UPDATE room_type
+SET total_count = 1
+WHERE name = '2B2B套房';
+
+DELETE r
+FROM room r
+INNER JOIN room_type rt ON rt.id = r.room_type_id
+LEFT JOIN orders o ON o.room_id = r.id
+WHERE rt.name = '2B2B套房'
+  AND RIGHT(r.room_number, 2) IN ('02', '03')
+  AND o.id IS NULL;
+
 INSERT INTO room (homestay_id, room_type_id, room_number, price, max_guests, status)
 SELECT rt.homestay_id, rt.id, CONCAT('R', rt.id, '-', room_suffix.number_suffix), rt.price, rt.max_guests, 1
 FROM room_type rt
 CROSS JOIN (
     SELECT '01' AS number_suffix UNION ALL SELECT '02' UNION ALL SELECT '03'
 ) room_suffix
-WHERE NOT EXISTS (
+WHERE NOT (rt.name = '2B2B套房' AND room_suffix.number_suffix <> '01')
+  AND NOT EXISTS (
     SELECT 1 FROM room existing
     WHERE existing.homestay_id = rt.homestay_id
       AND existing.room_number = CONCAT('R', rt.id, '-', room_suffix.number_suffix)
