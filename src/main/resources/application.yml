@@ -11,7 +11,7 @@ spring:
       port: ${REDIS_PORT:6379}
 
   datasource:
-    url: jdbc:mysql://localhost:3306/minsu_booking?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    url: ${JDBC_DATABASE_URL:jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:minsu_booking}?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -25,6 +25,7 @@ jwt:
   expiration: 86400000
 
 server:
+  port: ${PORT:8080}
   error:
     include-message: always
     include-binding-errors: always
